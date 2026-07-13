@@ -217,6 +217,20 @@ var _hmt = _hmt || [];
 <button class="btn btn-secondary" onclick="calcPipeLoss()">计算管损</button>
 <div id="pipeLossResult" style="margin-top:12px;font-size:0.9em;color:#aabbcc"></div>
 </div>
+
+<div class="card" style="margin-top:16px">
+<h2>流量单位转换</h2>
+<div class="form-row">
+<div class="form-group"><label>输入数值</label><input type="number" id="flowInput" placeholder="输入流量值" step="0.01" min="0" oninput="convertFlow()"></div>
+<div class="form-group"><label>输入单位</label>
+<select id="flowFrom" onchange="convertFlow()">
+<option value="m3h">m³/h</option>
+<option value="ls">L/s</option>
+<option value="lmin">L/min</option>
+</select></div>
+</div>
+<div id="flowResult" style="margin-top:8px;font-size:0.95em;color:#aabbcc"></div>
+</div>
 </div>
 
 <!-- 右栏：选型结果 -->
@@ -553,6 +567,29 @@ function showDetail(model, series, cat, flow, head, power, voltage, dia, speed, 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━`;
   
   alert(detail);
+}
+
+// ====== 流量单位转换 ======
+function convertFlow() {
+  const val = parseFloat(document.getElementById('flowInput').value);
+  const from = document.getElementById('flowFrom').value;
+  const el = document.getElementById('flowResult');
+  if (isNaN(val) || val <= 0) { el.innerHTML = ''; return; }
+
+  // 先转为 m³/h
+  let m3h = val;
+  if (from === 'ls') m3h = val * 3.6;       // 1 L/s = 3.6 m³/h
+  if (from === 'lmin') m3h = val * 0.06;    // 1 L/min = 0.06 m³/h
+
+  const ls = (m3h / 3.6).toFixed(3);
+  const lmin = (m3h / 0.06).toFixed(1);
+
+  el.innerHTML = `<div style="background:rgba(79,172,254,0.08);border-radius:8px;padding:12px;line-height:2">
+    <div><strong>${val}</strong> ${from === 'm3h' ? 'm³/h' : from === 'ls' ? 'L/s' : 'L/min'} =</div>
+    <div>💧 <span style="color:#4facfe;font-weight:bold">${m3h.toFixed(3)}</span> m³/h</div>
+    <div>💧 <span style="color:#4facfe;font-weight:bold">${ls}</span> L/s</div>
+    <div>💧 <span style="color:#4facfe;font-weight:bold">${lmin}</span> L/min</div>
+  </div>`;
 }
 
 // ====== 联系我们 ======
