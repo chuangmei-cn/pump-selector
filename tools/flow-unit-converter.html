@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>流量单位换算|m³/h 与 L/s、L/min 在线换算工具</title>
+<meta name="keywords" content="流量单位换算,m3/h换算l/s,立方每小时换算,流量换算表">
+<meta name="description" content="流量单位在线换算：m³/h ⇄ L/s ⇄ L/min ⇄ m³/min，水泵行业常用流量单位一键互转，附换算公式与对照表。">
+<link rel="canonical" href="https://www.pumptool.cn/tools/flow-unit-converter.html">
+<style>
+:root{--c:#0b57d0;--c2:#0b3d91;--bg:#f6f8fb;--tx:#1c2733;--mut:#5b6b7b;--bd:#dde5ee}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:15px/1.75 "PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:var(--tx);background:var(--bg)}
+a{color:var(--c);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:9}
+.nav{display:flex;align-items:center;gap:14px;height:58px}
+.logo{font-weight:700;font-size:18px;color:var(--c2)}
+.logo span{color:var(--c)}
+.nav a{color:var(--mut);font-size:14px}
+.nav a:hover{color:var(--c)}
+.hero{background:linear-gradient(135deg,#0b3d91,#0b57d0);color:#fff;padding:34px 0}
+.hero h1{font-size:26px;margin-bottom:8px}
+.hero p{opacity:.92;max-width:760px}
+main.wrap{padding:26px 16px 40px}
+h2{font-size:20px;margin:26px 0 12px;padding-left:10px;border-left:4px solid var(--c)}
+h3{font-size:16px;margin:18px 0 8px}
+p{margin:8px 0;color:#33414f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:14px 16px;display:block;color:var(--tx)}
+.card:hover{border-color:var(--c);box-shadow:0 2px 10px rgba(11,87,208,.10)}
+.card b{display:block;font-size:15px;color:var(--c2);margin-bottom:4px}
+.card small{color:var(--mut)}
+table{width:100%;border-collapse:collapse;background:#fff;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left}
+th{background:#eef3fa}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.spec div{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:10px 12px}
+.spec b{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.spec span{font-size:17px;font-weight:700;color:var(--c2)}
+.cta{display:inline-block;background:var(--c);color:#fff;padding:10px 22px;border-radius:8px;font-weight:600;margin:14px 8px 0 0}
+.cta.alt{background:#fff;color:var(--c);border:1px solid var(--c)}
+.crumb{font-size:13px;color:var(--mut);padding:12px 0 0}
+.crumb a{color:var(--mut)}
+footer{background:#12233b;color:#b9c6d6;margin-top:36px;padding:26px 0;font-size:13px}
+footer a{color:#8fb7ff}
+.bx{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:18px;margin:14px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;max-width:320px;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;font-size:15px}
+button{background:var(--c);color:#fff;border:0;border-radius:6px;padding:9px 22px;font-size:15px;cursor:pointer;margin-top:12px}
+.res{font-size:18px;font-weight:700;color:var(--c2);margin-top:12px}
+@media(max-width:640px){.hero h1{font-size:21px}.nav{flex-wrap:wrap;height:auto;padding:8px 0}}
+</style>
+
+
+function conv(){
+  var v=parseFloat(document.getElementById('v').value)||0;
+  var f=document.getElementById('f').value;
+  var toM3h={'m3h':1,'ls':3.6,'lmin':0.06,'m3min':60};
+  var m3h=v*toM3h[f];
+  document.getElementById('out').innerHTML=
+    '≈ '+m3h.toFixed(3)+' m³/h ｜ '+(m3h/3.6).toFixed(3)+' L/s ｜ '+(m3h/0.06).toFixed(1)+' L/min ｜ '+(m3h/60).toFixed(4)+' m³/min';
+}
+
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="logo">创美<span>水泵选型</span></div>
+<a href="/">选型工具</a><a href="/pumps/">产品列表</a><a href="/scenarios/">应用场景</a><a href="/tools/pipe-loss-calculator.html">管损计算</a>
+</div></header>
+<div class="wrap crumb"><a href="/">首页</a> &rsaquo; <a href="/tools/">计算工具</a></div>
+<div class="wrap"><h1>流量单位换算器</h1><p>流量单位在线换算：m³/h ⇄ L/s ⇄ L/min ⇄ m³/min，水泵行业常用流量单位一键互转，附换算公式与对照表。</p>
+<div class="bx">
+<label>输入数值</label><input id="v" type="number" value="50" step="any">
+<label>输入单位</label>
+<select id="f"><option value="m3h">m³/h（立方米每小时）</option><option value="ls">L/s（升每秒）</option>
+<option value="lmin">L/min（升每分钟）</option><option value="m3min">m³/min（立方米每分钟）</option></select>
+<button onclick="conv()">换算</button>
+<div class="res" id="out">—</div>
+</div>
+<p>换算关系：1 L/s = 3.6 m³/h，1 L/min = 0.06 m³/h，1 m³/min = 60 m³/h。</p>
+<h2>常用对照表</h2>
+<table><tr><th>m³/h</th><th>L/s</th><th>L/min</th></tr>
+<tr><td>10</td><td>2.78</td><td>166.7</td></tr><tr><td>20</td><td>5.56</td><td>333.3</td></tr>
+<tr><td>50</td><td>13.9</td><td>833.3</td></tr><tr><td>100</td><td>27.8</td><td>1666.7</td></tr>
+<tr><td>200</td><td>55.6</td><td>3333.3</td></tr></table><a class="cta alt" href="/">返回智能选型工具 →</a></div>
+<footer><div class="wrap">
+<p><b>浙江创美机电有限公司</b> · 专业防汛泵/应急排水泵/接力泵/液压轴流泵制造商</p>
+<p>咨询热线：<a href="tel:15968662709">15968662709</a>（微信同号） · 官网：<a href="https://www.pumptool.cn/">https://www.pumptool.cn</a></p>
+<p>© 2026 浙江创美机电有限公司 · 数据来源：官方产品手册，选型结果仅供参考</p>
+</div></footer>
+</body>
+</html>
