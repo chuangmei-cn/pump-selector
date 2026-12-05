@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管损计算器|管道水头损失在线计算（达西-魏斯巴赫公式）</title>
+<meta name="keywords" content="管损计算,水头损失计算,沿程阻力计算,达西魏斯巴赫公式,管路损失计算器">
+<meta name="description" content="在线管道水头损失（管损）计算器：输入流量、管径、管长、管材，按达西-魏斯巴赫公式计算沿程损失与局部损失，水泵选型必备。">
+<link rel="canonical" href="https://www.pumptool.cn/tools/pipe-loss-calculator.html">
+<style>
+:root{--c:#0b57d0;--c2:#0b3d91;--bg:#f6f8fb;--tx:#1c2733;--mut:#5b6b7b;--bd:#dde5ee}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:15px/1.75 "PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;color:var(--tx);background:var(--bg)}
+a{color:var(--c);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:9}
+.nav{display:flex;align-items:center;gap:14px;height:58px}
+.logo{font-weight:700;font-size:18px;color:var(--c2)}
+.logo span{color:var(--c)}
+.nav a{color:var(--mut);font-size:14px}
+.nav a:hover{color:var(--c)}
+.hero{background:linear-gradient(135deg,#0b3d91,#0b57d0);color:#fff;padding:34px 0}
+.hero h1{font-size:26px;margin-bottom:8px}
+.hero p{opacity:.92;max-width:760px}
+main.wrap{padding:26px 16px 40px}
+h2{font-size:20px;margin:26px 0 12px;padding-left:10px;border-left:4px solid var(--c)}
+h3{font-size:16px;margin:18px 0 8px}
+p{margin:8px 0;color:#33414f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:14px 16px;display:block;color:var(--tx)}
+.card:hover{border-color:var(--c);box-shadow:0 2px 10px rgba(11,87,208,.10)}
+.card b{display:block;font-size:15px;color:var(--c2);margin-bottom:4px}
+.card small{color:var(--mut)}
+table{width:100%;border-collapse:collapse;background:#fff;margin:12px 0;font-size:14px}
+th,td{border:1px solid var(--bd);padding:7px 10px;text-align:left}
+th{background:#eef3fa}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.spec div{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:10px 12px}
+.spec b{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.spec span{font-size:17px;font-weight:700;color:var(--c2)}
+.cta{display:inline-block;background:var(--c);color:#fff;padding:10px 22px;border-radius:8px;font-weight:600;margin:14px 8px 0 0}
+.cta.alt{background:#fff;color:var(--c);border:1px solid var(--c)}
+.crumb{font-size:13px;color:var(--mut);padding:12px 0 0}
+.crumb a{color:var(--mut)}
+footer{background:#12233b;color:#b9c6d6;margin-top:36px;padding:26px 0;font-size:13px}
+footer a{color:#8fb7ff}
+.bx{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:18px;margin:14px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;max-width:320px;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;font-size:15px}
+button{background:var(--c);color:#fff;border:0;border-radius:6px;padding:9px 22px;font-size:15px;cursor:pointer;margin-top:12px}
+.res{font-size:18px;font-weight:700;color:var(--c2);margin-top:12px}
+@media(max-width:640px){.hero h1{font-size:21px}.nav{flex-wrap:wrap;height:auto;padding:8px 0}}
+</style>
+
+
+function calcPipe(){
+  var Q=parseFloat(document.getElementById('q').value)||0;
+  var D=parseFloat(document.getElementById('d').value)||0;
+  var L=parseFloat(document.getElementById('l').value)||0;
+  var eps=parseFloat(document.getElementById('eps').value);
+  var K=parseFloat(document.getElementById('k').value);
+  if(Q<=0||D<=0||L<=0){document.getElementById('out').innerHTML='请输入流量、管径和管长';return;}
+  var v=4*Q/3600/(Math.PI*D*D/1e6);           // m/s
+  var Re=(v*D/1000)/1.31e-6;                    // 20°C 水
+  var f=(Re<2300)?(64/Re):(0.25/Math.pow(Math.log10(eps/(3.7*D)+5.74/Math.pow(Re,0.9)),2));
+  var hf=f*(L/(D/1000))*v*v/(2*9.81);
+  var hl=K*v*v/(2*9.81);
+  document.getElementById('out').innerHTML=
+    '流速 v = '+v.toFixed(2)+' m/s ｜ 雷诺数 Re = '+Math.round(Re)+
+    '<br>沿程损失 hf = <b>'+hf.toFixed(2)+' m</b> ｜ 局部损失 hl = <b>'+hl.toFixed(2)+' m</b> ｜ 合计 <b>'+(hf+hl).toFixed(2)+' m</b>';
+}
+
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="logo">创美<span>水泵选型</span></div>
+<a href="/">选型工具</a><a href="/pumps/">产品列表</a><a href="/scenarios/">应用场景</a><a href="/tools/pipe-loss-calculator.html">管损计算</a>
+</div></header>
+<div class="wrap crumb"><a href="/">首页</a> &rsaquo; <a href="/tools/">计算工具</a></div>
+<div class="wrap"><h1>管道沿程损失计算器</h1><p>在线管道水头损失（管损）计算器：输入流量、管径、管长、管材，按达西-魏斯巴赫公式计算沿程损失与局部损失，水泵选型必备。</p>
+<div class="bx">
+<label>流量 Q (m³/h)</label><input id="q" type="number" value="50" step="any">
+<label>管径 DN (mm)</label><input id="d" type="number" value="100" step="any">
+<label>管长 L (m)</label><input id="l" type="number" value="100" step="any">
+<label>管材粗糙度 ε (mm)</label>
+<select id="eps"><option value="0.015">新钢管 (0.015)</option><option value="0.3">旧钢管 (0.3)</option>
+<option value="0.25">铸铁管 (0.25)</option><option value="0.0015">塑料管/PVC (0.0015)</option>
+<option value="0.5">水泥管 (0.5)</option><option value="0.1">涂塑水带 (0.1)</option></select>
+<label>局部阻力系数 K</label>
+<select id="k"><option value="0">无局部阻力</option><option value="0.5" selected>简单管路 (0.5)</option>
+<option value="1.5">含弯头阀门 (1.5)</option><option value="3.0">复杂管路 (3.0)</option><option value="5.0">多弯头多阀 (5.0)</option></select>
+<button onclick="calcPipe()">计算管损</button>
+<div class="res" id="out">—</div>
+</div>
+<p>计算依据达西-魏斯巴赫公式 hf = f·(L/D)·v²/2g，20°C 清水。算完管损后，到
+<a href="/pump-head-calculator.html">扬程计算器</a> 汇总总扬程，再到 <a href="/">智能选型工具</a> 匹配泵型。</p><a class="cta alt" href="/">返回智能选型工具 →</a></div>
+<footer><div class="wrap">
+<p><b>浙江创美机电有限公司</b> · 专业防汛泵/应急排水泵/接力泵/液压轴流泵制造商</p>
+<p>咨询热线：<a href="tel:15968662709">15968662709</a>（微信同号） · 官网：<a href="https://www.pumptool.cn/">https://www.pumptool.cn</a></p>
+<p>© 2026 浙江创美机电有限公司 · 数据来源：官方产品手册，选型结果仅供参考</p>
+</div></footer>
+</body>
+</html>
