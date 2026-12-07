@@ -52,7 +52,7 @@ button{background:var(--c);color:#fff;border:0;border-radius:6px;padding:9px 22p
 @media(max-width:640px){.hero h1{font-size:21px}.nav{flex-wrap:wrap;height:auto;padding:8px 0}}
 </style>
 
-
+<script>
 function calcPipe(){
   var Q=parseFloat(document.getElementById('q').value)||0;
   var D=parseFloat(document.getElementById('d').value)||0;
@@ -69,7 +69,7 @@ function calcPipe(){
     '流速 v = '+v.toFixed(2)+' m/s ｜ 雷诺数 Re = '+Math.round(Re)+
     '<br>沿程损失 hf = <b>'+hf.toFixed(2)+' m</b> ｜ 局部损失 hl = <b>'+hl.toFixed(2)+' m</b> ｜ 合计 <b>'+(hf+hl).toFixed(2)+' m</b>';
 }
-
+</script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -93,7 +93,7 @@ function calcPipe(){
 <div class="res" id="out">—</div>
 </div>
 <p>计算依据达西-魏斯巴赫公式 hf = f·(L/D)·v²/2g，20°C 清水。算完管损后，到
-<a href="/pump-head-calculator.html">扬程计算器</a> 汇总总扬程，再到 <a href="/">智能选型工具</a> 匹配泵型。</p><a class="cta alt" href="/">返回智能选型工具 →</a></div>
+<a href="/tools/pump-head-calculator">扬程计算器</a> 汇总总扬程，再到 <a href="/">智能选型工具</a> 匹配泵型。</p><a class="cta alt" href="/">返回智能选型工具 →</a></div>
 <footer><div class="wrap">
 <p><b>浙江创美机电有限公司</b> · 专业防汛泵/应急排水泵/接力泵/液压轴流泵制造商</p>
 <p>咨询热线：<a href="tel:15968662709">15968662709</a>（微信同号） · 官网：<a href="https://www.pumptool.cn/">https://www.pumptool.cn</a></p>

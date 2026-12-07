@@ -52,7 +52,7 @@ button{background:var(--c);color:#fff;border:0;border-radius:6px;padding:9px 22p
 @media(max-width:640px){.hero h1{font-size:21px}.nav{flex-wrap:wrap;height:auto;padding:8px 0}}
 </style>
 
-
+<script>
 function conv(){
   var v=parseFloat(document.getElementById('v').value)||0;
   var f=document.getElementById('f').value;
@@ -61,7 +61,7 @@ function conv(){
   document.getElementById('out').innerHTML=
     '≈ '+m3h.toFixed(3)+' m³/h ｜ '+(m3h/3.6).toFixed(3)+' L/s ｜ '+(m3h/0.06).toFixed(1)+' L/min ｜ '+(m3h/60).toFixed(4)+' m³/min';
 }
-
+</script>
 </head>
 <body>
 <header><div class="wrap nav">

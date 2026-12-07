@@ -52,7 +52,7 @@ button{background:var(--c);color:#fff;border:0;border-radius:6px;padding:9px 22p
 @media(max-width:640px){.hero h1{font-size:21px}.nav{flex-wrap:wrap;height:auto;padding:8px 0}}
 </style>
 
-
+<script>
 function calcHead(){
   var Z=parseFloat(document.getElementById('z').value)||0;
   var hf=parseFloat(document.getElementById('hf').value)||0;
@@ -62,7 +62,7 @@ function calcHead(){
   document.getElementById('out').innerHTML=
     '总扬程 H = '+Z+' + '+hf+' + '+hl+' = <b>'+H.toFixed(1)+' m</b><br>建议含 '+marginPct+'% 安全余量后按 <b>'+(H+m).toFixed(1)+' m</b> 选型';
 }
-
+</script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -80,7 +80,7 @@ function calcHead(){
 <div class="res" id="out">—</div>
 </div>
 <p>总扬程 = 垂直高差 + 沿程损失 + 局部损失 + 安全余量。不知管损时可先在
-<a href="pipe-loss-calculator.html">管损计算器</a> 核算。算好后到 <a href="/">智能选型工具</a> 一键匹配型号。</p><a class="cta alt" href="/">返回智能选型工具 →</a></div>
+<a href="/tools/pipe-loss-calculator">管损计算器</a> 核算。算好后到 <a href="/">智能选型工具</a> 一键匹配型号。</p><a class="cta alt" href="/">返回智能选型工具 →</a></div>
 <footer><div class="wrap">
 <p><b>浙江创美机电有限公司</b> · 专业防汛泵/应急排水泵/接力泵/液压轴流泵制造商</p>
 <p>咨询热线：<a href="tel:15968662709">15968662709</a>（微信同号） · 官网：<a href="https://www.pumptool.cn/">https://www.pumptool.cn</a></p>
